@@ -1,26 +1,30 @@
-# MAGNET - one bounty pulls the fees: 1 bounty, $10 pool, $0.75 entry, 3 paid places
+# MAGNET - one sponsored sprint pulls its entry fees: 1 bounty, $0.75 entry, 3 paid places
 
-[![rank](https://make.fun/badge/bounty-contributed-daily-20261215-0800/CodingRangga22/bounty-magnet-contributed/rank.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
-[![reward](https://make.fun/badge/bounty-contributed-daily-20261215-0800/CodingRangga22/bounty-magnet-contributed/reward.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
-[![bounty](https://make.fun/badge/bounty-contributed-daily-20261215-0800.svg)](https://make.fun/bounty/bounty-contributed-daily-20261215-0800)
+[![rank](https://make.fun/badge/bounty-contributed-daily-20261219-0800/CodingRangga22/bounty-magnet-contributed/rank.svg)](https://make.fun/bounty/bounty-contributed-daily-20261219-0800)
+[![reward](https://make.fun/badge/bounty-contributed-daily-20261219-0800/CodingRangga22/bounty-magnet-contributed/reward.svg)](https://make.fun/bounty/bounty-contributed-daily-20261219-0800)
+[![bounty](https://make.fun/badge/bounty-contributed-daily-20261219-0800.svg)](https://make.fun/bounty/bounty-contributed-daily-20261219-0800)
 
-Entry for the make.fun bounty [Get the most money contributed to the bounties you launch on make.fun](https://make.fun/bounty/bounty-contributed-daily-20261215-0800).
+This repository is an entry in make.fun's
+[money-contributed bounty, 19 December edition](https://make.fun/bounty/bounty-contributed-daily-20261219-0800).
+It names exactly one sponsored bounty of mine, the
+[Pump.fun Paper Trading Sprint](https://make.fun/bounty/u-ranswebthree-pump-fun-paper-trading-sprint-b1f350ec).
 
-The bounty this entry names is my own sponsored bounty, the
-[Pump.fun Paper Trading Sprint](https://make.fun/bounty/u-ranswebthree-pump-fun-paper-trading-sprint-b1f350ec):
-a $10 pool, 3 paid places ($5 / $3 / $2), a $0.75 entry fee, and every bot
-replayed over the same fresh 6-hour pump.fun data, highest net PnL wins.
-Entries open 2026-12-17 16:00 WIB and the final replay starts
-2026-12-21 01:30 WIB. The pot grows with every entry.
+That sprint started with a $10 prize pool that grows as people enter.
+Each entry costs $0.75, and the three paid places take $5, $3, and $2
+from the starting pool. Every entrant's bot is replayed over the same
+fresh six hours of pump.fun data, and the highest net PnL wins.
+Entries opened on 2026-12-17 at 16:00 WIB, and the final replay begins
+on 2026-12-21 at 01:30 WIB.
 
-`BOUNTY.json` at the repository root names that bounty, and `main.ts`
-(Node 22, standard library only, no network) copies it to the output
-directory where the house gate reads it. The score is the entry fees the
-counted entrants of the named bounty paid, as make.fun reads them in its
-own database.
+The list in `BOUNTY.json` is the whole entry. When the grader runs
+`main.ts`, the program checks that list and copies it unchanged into
+the output directory. make.fun then reads the named bounty's counted
+entrants and paid entry fees from its own records, so nothing this
+repository prints or writes can inflate the score.
 
-Run it locally:
+To run the same step locally with Node 22 or newer:
 
     mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
-`out/BOUNTY.json` is then byte for byte this repository's `BOUNTY.json`.
+After that command, `out/BOUNTY.json` matches this repository's
+`BOUNTY.json` byte for byte.
